@@ -4,7 +4,7 @@ REST API for a private media list.
 
 ## Docs
 
-- `PRD.md`: business rules, planned features and open product questions. Read it before you add or change an endpoint, a validation rule, the completion rule or the Prisma schema, and when you review such a change. Update it when the user settles an open question or changes a rule.
+- `PRD.md`: features, business rules and open product questions. Read it before you add or change an endpoint, a validation rule, the completion rule or the Prisma schema, and when you review such a change. Update it when the user settles an open question or changes a rule.
 - `ROADMAP.md`: tasks in priority order. Read it when you choose or start the next task.
 - `specs/`: one spec per feature. Read the feature's spec before you implement it. Update the spec if the implementation has to differ from it, and tell the user.
 - `docs/openapi.yaml`: the API description for client developers. Update it in the same change whenever an endpoint, a parameter, a request body or a response changes. The test compares only the list of endpoints: check the fields, rules and message texts yourself.
@@ -55,7 +55,7 @@ npm run format:check
 
 - **Parsed query and params** are in `res.locals.query` and `res.locals.params`. `req.query` and `req.params` stay raw strings. Only `req.body` is replaced with the parsed value.
 - **List parameters are passed by name** through every layer. A new one must be added to `listMediaQuerySchema` and to each layer down to the query, or it is silently dropped.
-- **`rating: null`**: `applyCompletionRule` uses `changes.rating ?? current.rating`, so a `null` that passes the schema would keep the old rating. Tell `undefined` from `null` when you implement rating removal.
+- **`rating: null`**: `applyCompletionRule` uses `changes.rating ?? current.rating`, so a `null` that passes the schema would keep the old rating.
 - **Sorting by rating**: SQLite treats `NULL` as the smallest value, so unrated items come first in ascending order unless the query says otherwise.
 - **Ownership**: include `userId` in every media `where`. Another user's item must look missing (404).
 - **The database does not enforce** the 1-5 range or the link between rating and status. `prisma/seed.ts` also writes directly, without `applyCompletionRule`, so update it when a rule changes.
