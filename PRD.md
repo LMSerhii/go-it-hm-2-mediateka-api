@@ -13,14 +13,14 @@ It is a learning project. Its users are people who track their own media, and de
 - Account: register, log in, log out, get the current user.
 - Media items: create, read, update, delete.
 - List: pages, newest first, with a filter by status.
+- API documentation for other developers: an OpenAPI 3 description in `docs/openapi.yaml` and a Swagger UI page at `/docs`. Both open without login. When an endpoint changes, the description is updated in the same change as the code.
 
 ### Planned next
 
 In this order:
 
-1. API documentation for other developers: an OpenAPI 3 description in `docs/openapi.yaml` and a Swagger UI page. When an endpoint changes, the description is updated in the same change as the code.
-2. Sort the list by rating.
-3. Filter the list by type.
+1. Sort the list by rating.
+2. Filter the list by type.
 
 ### Planned later
 

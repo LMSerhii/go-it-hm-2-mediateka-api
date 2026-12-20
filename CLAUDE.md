@@ -46,6 +46,7 @@ npm run format:check
 ## Conventions
 
 - Keep existing response fields: clients depend on their names. Adding a field is fine.
+- When you change an endpoint, update `docs/openapi.yaml` in the same change. The test compares only the list of endpoints: check the fields, rules and message texts yourself.
 - Cover each new feature with a test beside the source (`*.test.ts`).
 - Write error messages and docs in English.
 - Change the Prisma schema only through a new migration. Ask the user before you do, and before you add a dependency.
