@@ -22,9 +22,10 @@ type MediaPage = {
 
 export async function list(
   userId: number,
-  { status, sort, order, page, perPage }: ListMediaQuery,
+  { type, status, sort, order, page, perPage }: ListMediaQuery,
 ): Promise<MediaPage> {
   const { items, totalItems } = await mediaRepository.list(userId, {
+    type,
     status,
     sort,
     order,

@@ -24,9 +24,9 @@ const NEWEST_FIRST: Prisma.MediaItemOrderByWithRelationInput[] = [
 
 export async function list(
   userId: number,
-  { status, sort, order = "desc", page, perPage }: ListMediaQuery,
+  { type, status, sort, order = "desc", page, perPage }: ListMediaQuery,
 ): Promise<{ items: MediaItem[]; totalItems: number }> {
-  const where = { userId, status };
+  const where = { userId, type, status };
   const [items, totalItems] = await Promise.all([
     prisma.mediaItem.findMany({
       where,

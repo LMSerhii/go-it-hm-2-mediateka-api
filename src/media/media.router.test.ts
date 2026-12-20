@@ -252,6 +252,76 @@ describe("GET /media sorted by rating", () => {
   });
 });
 
+describe("GET /media filtered by type", () => {
+  beforeEach(async () => {
+    const { id: userId } = await prisma.user.findFirstOrThrow();
+    await prisma.mediaItem.createMany({
+      data: [
+        { title: "Book 4", type: "book" as const, rating: 4 },
+        { title: "Movie 3", type: "movie" as const, rating: 3 },
+        { title: "Book 2", type: "book" as const, rating: 2 },
+        { title: "Book 5", type: "book" as const, rating: 5 },
+        { title: "Book planned", type: "book" as const },
+        { title: "Game planned", type: "game" as const },
+      ].map((item, index) => ({
+        ...item,
+        status: item.rating ? ("completed" as const) : ("planned" as const),
+        createdAt: new Date(Date.UTC(2026, 0, index + 1)),
+        userId,
+      })),
+    });
+  });
+
+  it("returns only the items of this type, newest first", async () => {
+    const res = await agent.get("/media?type=book");
+
+    expect(res.status).toBe(200);
+    expect(res.body).toMatchObject({
+      items: [
+        { title: "Book planned" },
+        { title: "Book 5" },
+        { title: "Book 2" },
+        { title: "Book 4" },
+      ],
+      totalItems: 4,
+      totalPages: 1,
+    });
+  });
+
+  it("works together with the status, sorting and pages", async () => {
+    const res = await agent.get(
+      "/media?type=book&status=completed&sort=rating&order=asc&page=2&perPage=2",
+    );
+
+    expect(res.body).toMatchObject({
+      items: [{ title: "Book 5" }],
+      totalItems: 3,
+      totalPages: 2,
+    });
+  });
+
+  it("returns an empty list when no item matches", async () => {
+    const res = await agent.get("/media?type=series");
+
+    expect(res.status).toBe(200);
+    expect(res.body).toMatchObject({
+      items: [],
+      totalItems: 0,
+      totalPages: 0,
+    });
+  });
+
+  it.each(["type=movie&type=series", "type=", "type=Book", "type=podcast"])(
+    "rejects %s",
+    async (query) => {
+      const res = await agent.get(`/media?${query}`);
+
+      expect(res.status).toBe(400);
+      expect(res.body).toHaveProperty("errors.type");
+    },
+  );
+});
+
 describe("another user's items", () => {
   beforeEach(async () => {
     const otherAgent = request.agent(app);

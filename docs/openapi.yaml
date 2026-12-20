@@ -200,6 +200,11 @@ paths:
 
         Without `sort`, the newest items are first. With `sort=rating`, unrated items are always last. Items with the same rating, and unrated items, are newest first in both directions. The whole filtered list is sorted first, then divided into pages.
       parameters:
+        - name: type
+          in: query
+          description: Return only the items of this type. One value only. With `status`, an item must match both.
+          schema:
+            $ref: "#/components/schemas/MediaType"
         - name: status
           in: query
           description: Return only the items with this status.
@@ -266,6 +271,15 @@ paths:
                     message: "page: Too small: expected number to be >=1"
                     errors:
                       page: ["Too small: expected number to be >=1"]
+                invalidType:
+                  summary: Invalid type
+                  value:
+                    message: 'type: Invalid option: expected one of "book"|"movie"|"series"|"game"'
+                    errors:
+                      type:
+                        [
+                          'Invalid option: expected one of "book"|"movie"|"series"|"game"',
+                        ]
                 invalidStatusAndPerPage:
                   summary: Invalid status and perPage
                   value:
