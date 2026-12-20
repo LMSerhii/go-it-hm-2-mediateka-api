@@ -12,15 +12,14 @@ It is a learning project. Its users are people who track their own media, and de
 
 - Account: register, log in, log out, get the current user.
 - Media items: create, read, update, delete.
-- List: pages, newest first, with a filter by status.
+- List: pages, newest first or sorted by rating, with a filter by status.
 - API documentation for other developers: an OpenAPI 3 description in `docs/openapi.yaml` and a Swagger UI page at `/docs`. Both open without login. When an endpoint changes, the description is updated in the same change as the code.
 
 ### Planned next
 
 In this order:
 
-1. Sort the list by rating.
-2. Filter the list by type.
+1. Filter the list by type.
 
 ### Planned later
 
@@ -54,7 +53,7 @@ In this order:
 ### List
 
 - A page has 20 items by default and 100 at most.
-- Planned: the list can be sorted by rating in both directions, highest first by default. Unrated items are always last. Items with the same rating, and unrated items, are newest first in both directions. The parameters are `sort=rating` and `order=asc` or `order=desc`. `order` without `sort` is rejected with 400 under `errors.order`. Without `sort` and `order`, the list stays newest first.
+- The list can be sorted by rating in both directions, highest first by default. Unrated items are always last. Items with the same rating, and unrated items, are newest first in both directions. The parameters are `sort=rating` and `order=asc` or `order=desc`. `order` without `sort` is rejected with 400 under `errors.order`. Without `sort` and `order`, the list stays newest first.
 - Planned: an unknown query parameter is rejected with 400. Today it is ignored.
 
 ### Access and accounts

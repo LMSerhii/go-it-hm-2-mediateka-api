@@ -195,13 +195,28 @@ paths:
       tags: [Media]
       operationId: listMedia
       summary: List the items
-      description: Returns one page of the user's items, newest first. A page after the last one has an empty `items`.
+      description: |
+        Returns one page of the user's items. A page after the last one has an empty `items`.
+
+        Without `sort`, the newest items are first. With `sort=rating`, unrated items are always last. Items with the same rating, and unrated items, are newest first in both directions. The whole filtered list is sorted first, then divided into pages.
       parameters:
         - name: status
           in: query
           description: Return only the items with this status.
           schema:
             $ref: "#/components/schemas/MediaStatus"
+        - name: sort
+          in: query
+          description: Sort the items by this field.
+          schema:
+            type: string
+            enum: [rating]
+        - name: order
+          in: query
+          description: Sort direction. `asc` is the lowest rating first, `desc` is the highest rating first. Allowed only with `sort`. With `sort` and no `order`, the direction is `desc`.
+          schema:
+            type: string
+            enum: [asc, desc]
         - name: page
           in: query
           description: Page number.
@@ -239,7 +254,7 @@ paths:
                 totalItems: 1
                 totalPages: 1
         "400":
-          description: A query parameter is not valid.
+          description: A query parameter is not valid, or the request has `order` without `sort`.
           content:
             application/json:
               schema:
@@ -261,6 +276,19 @@ paths:
                           'Invalid option: expected one of "planned"|"in_progress"|"completed"',
                         ]
                       perPage: ["Too big: expected number to be <=100"]
+                invalidSortAndOrder:
+                  summary: Invalid sort and order
+                  value:
+                    message: 'sort: Invalid input: expected "rating"'
+                    errors:
+                      sort: ['Invalid input: expected "rating"']
+                      order: ['Invalid option: expected one of "asc"|"desc"']
+                orderWithoutSort:
+                  summary: Order without sort
+                  value:
+                    message: "order: Order is allowed only with sort"
+                    errors:
+                      order: ["Order is allowed only with sort"]
         "401":
           $ref: "#/components/responses/Unauthorized"
     post:
