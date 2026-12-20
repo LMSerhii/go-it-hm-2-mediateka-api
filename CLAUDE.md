@@ -7,6 +7,7 @@ REST API for a private media list.
 - `PRD.md`: business rules, planned features and open product questions. Read it before you add or change an endpoint, a validation rule, the completion rule or the Prisma schema, and when you review such a change. Update it when the user settles an open question or changes a rule.
 - `ROADMAP.md`: tasks in priority order. Read it when you choose or start the next task.
 - `specs/`: one spec per feature. Read the feature's spec before you implement it. Update the spec if the implementation has to differ from it, and tell the user.
+- `docs/openapi.yaml`: the API description for client developers. Update it in the same change whenever an endpoint, a parameter, a request body or a response changes. The test compares only the list of endpoints: check the fields, rules and message texts yourself.
 
 ## Architecture
 
@@ -46,7 +47,6 @@ npm run format:check
 ## Conventions
 
 - Keep existing response fields: clients depend on their names. Adding a field is fine.
-- When you change an endpoint, update `docs/openapi.yaml` in the same change. The test compares only the list of endpoints: check the fields, rules and message texts yourself.
 - Cover each new feature with a test beside the source (`*.test.ts`).
 - Write error messages and docs in English.
 - Change the Prisma schema only through a new migration. Ask the user before you do, and before you add a dependency.
