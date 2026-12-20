@@ -5,6 +5,7 @@ REST API for a private media list.
 ## Docs
 
 - `PRD.md`: business rules, planned features and open product questions. Read it before you add or change an endpoint, a validation rule, the completion rule or the Prisma schema, and when you review such a change. Update it when the user settles an open question or changes a rule.
+- `ROADMAP.md`: tasks in priority order. Read it when you choose or start the next task.
 - `specs/`: one spec per feature. Read the feature's spec before you implement it. Update the spec if the implementation has to differ from it, and tell the user.
 
 ## Architecture
