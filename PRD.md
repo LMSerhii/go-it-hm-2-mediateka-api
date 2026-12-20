@@ -54,7 +54,7 @@ In this order:
 ### List
 
 - A page has 20 items by default and 100 at most.
-- Planned: the list can be sorted by rating in both directions, highest first by default. Unrated items are always last. Without a sort parameter, the list stays newest first.
+- Planned: the list can be sorted by rating in both directions, highest first by default. Unrated items are always last. Items with the same rating, and unrated items, are newest first in both directions. The parameters are `sort=rating` and `order=asc` or `order=desc`. `order` without `sort` is rejected with 400 under `errors.order`. Without `sort` and `order`, the list stays newest first.
 - Planned: an unknown query parameter is rejected with 400. Today it is ignored.
 
 ### Access and accounts
